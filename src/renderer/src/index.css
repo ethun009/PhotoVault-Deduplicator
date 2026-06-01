@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-surface text-on-surface font-body-md m-0 overflow-hidden h-screen flex antialiased;
+    }
+}
+
+@layer components {
+    .dashed-dropzone {
+        @apply border-2 border-dashed border-outline transition-all duration-200 ease-in-out cursor-pointer;
+    }
+
+    .dashed-dropzone:hover {
+        @apply border-primary bg-[rgba(195,192,255,0.05)];
+    }
+
+    .mode-card {
+        @apply border border-outline-variant transition-all duration-200 ease-in-out cursor-pointer;
+    }
+
+    .mode-card:hover {
+        @apply bg-surface-bright border-outline;
+    }
+
+    .mode-card.selected {
+        @apply border-primary bg-[rgba(195,192,255,0.1)];
+    }
+
+    /* Custom Checkbox Styling */
+    input[type="checkbox"] {
+        appearance: none;
+        background-color: transparent;
+        margin: 0;
+        font: inherit;
+        color: currentColor;
+        width: 1.15em;
+        height: 1.15em;
+        border: 1px solid theme('colors.outline');
+        border-radius: theme('borderRadius.DEFAULT');
+        display: grid;
+        place-content: center;
+        cursor: pointer;
+    }
+    input[type="checkbox"]::before {
+        content: "";
+        width: 0.65em;
+        height: 0.65em;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em theme('colors.on-primary');
+        background-color: theme('colors.on-primary');
+        transform-origin: center;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    input[type="checkbox"]:checked {
+        background-color: theme('colors.primary');
+        border-color: theme('colors.primary');
+    }
+    input[type="checkbox"]:checked::before {
+        transform: scale(1);
+    }
+}
+
+@layer utilities {
+    /* Custom Scrollbar for Main Content */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: theme('colors.surface-variant');
+        border-radius: theme('borderRadius.full');
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: theme('colors.outline-variant');
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .filled-icon {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+}

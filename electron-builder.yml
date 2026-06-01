@@ -1,0 +1,34 @@
+appId: com.ethunpandey.photovault
+productName: PhotoVault Deduplicator
+copyright: Copyright © 2026 Ethun Pandey
+directories:
+  output: release
+  buildResources: build
+npmRebuild: false
+files:
+  - out/**/*
+  - node_modules/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - "**/node_modules/exiftool-vendored.pl/**"
+  - "**/node_modules/exiftool-vendored/**"
+  - "**/node_modules/exiftool-vendored.exe/**"
+  - "**/node_modules/sqlite3/**"
+
+win:
+  target:
+    - nsis
+  publisherName: "Ethun Pandey"
+  artifactName: "PhotoVault-Deduplicator-Setup-v1.0.0.exe"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "PhotoVault"
+
+extraResources:
+  - from: node_modules/exiftool-vendored.exe/bin/exiftool.exe
+    to: bin/exiftool.exe

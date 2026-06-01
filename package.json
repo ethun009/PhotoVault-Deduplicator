@@ -1,0 +1,40 @@
+{
+  "name": "photovault-deduplicator",
+  "version": "1.0.0",
+  "description": "High-performance desktop deduplication tool",
+  "main": "./out/main/index.js",
+  "author": "Ethun Pandey",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "rebuild": "electron-rebuild -f -w sqlite3",
+    "build:win": "npm run rebuild && npm run build && electron-builder --win",
+    "preview": "electron-vite preview"
+  },
+  "dependencies": {
+    "exiftool-vendored": "^35.21.0",
+    "p-queue": "^6.6.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-window": "^1.8.10",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.0",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@electron/rebuild": "^4.0.4",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.5.0",
+    "electron": "^29.2.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.1.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.2.8"
+  }
+}
